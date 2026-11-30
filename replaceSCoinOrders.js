@@ -29,10 +29,10 @@ const tickSize = 0.00001;  // Tick Size is 1 basis point.
 const posLimit = 600  // aim to remain inside targetQ +- posLimit
 
 const target = {
-    hiPrice : 1.00196,  //
-    loPrice : 0.99940,  // 
+    hiPrice : 1.00246,  //
+    loPrice : 0.99960,  // 
     hiQty   : 600, // Hold less SCoin when its price is high in anticipation of mean reversion.  
-    loQty   : 2000, // Buy more SCoin when its price is low. 
+    loQty   : 2400, // Buy more SCoin when its price is low. 
 };
 
 /*
