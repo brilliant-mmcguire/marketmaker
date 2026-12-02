@@ -26,9 +26,9 @@ const posLimit = 400  // aim to remain inside targetQ +- posLimit
 
 const target = {
     hiPrice : 1.0002,  //
-    loPrice : 0.9902,  // 
-    hiQty   : 600, // Hold less SCoin when its price is high in anticipation of mean reversion.  
-    loQty   : 1600, // Buy more SCoin when its price is low. 
+    loPrice : 0.9900,  // 
+    hiQty   : 400, // Hold less SCoin when its price is high in anticipation of mean reversion.  
+    loQty   : 1400, // Buy more SCoin when its price is low. 
 };
 
 
