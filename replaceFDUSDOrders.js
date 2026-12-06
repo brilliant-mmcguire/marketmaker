@@ -28,7 +28,7 @@ const target = {
     hiPrice : 1.0002,  //
     loPrice : 0.9900,  // 
     hiQty   : 400, // Hold less SCoin when its price is high in anticipation of mean reversion.  
-    loQty   : 1400, // Buy more SCoin when its price is low. 
+    loQty   : 1000, // Buy more SCoin when its price is low. 
 };
 
 
