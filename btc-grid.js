@@ -24,14 +24,20 @@
 
 const crypto = require('crypto');
 const fs = require('fs');
+const cfg = require('dotenv').config();
+
 
 // ---------------------------------------------------------------- config
 const env = (k, d) => (process.env[k] !== undefined && process.env[k] !== '' ? process.env[k] : d);
 const bool = (k, d) => String(env(k, d)).toLowerCase() === 'true';
 
+const API_KEY = process.env.API_KEY;
+const API_SECRET = process.env.API_SECRET;
+
 const CONFIG = {
   apiKey: env('API_KEY', ''),
   apiSecret: env('API_SECRET', ''),
+  
   testnet: bool('BINANCE_TESTNET', 'false'),
   symbol: env('SYMBOL', 'BTCFDUSD'),
   levelsPerSide: Number(env('GRID_LEVELS', 7)),     // orders on each side of centre
@@ -390,8 +396,9 @@ class GridBot {
 
 // ---------------------------------------------------------------- main
 async function main() {
+
   if (!CONFIG.apiKey || !CONFIG.apiSecret) {
-    console.error('Set BINANCE_API_KEY and BINANCE_API_SECRET');
+    console.error('Set BINANCE API_KEY and  API_SECRET');
     process.exit(1);
   }
   console.log(`Mode: ${CONFIG.testnet ? 'TESTNET' : 'LIVE (real funds)'}`);
