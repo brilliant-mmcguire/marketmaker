@@ -40,8 +40,8 @@ const CONFIG = {
   
   testnet: bool('BINANCE_TESTNET', 'false'),
   symbol: env('SYMBOL', 'BTCFDUSD'),
-  levelsPerSide: Number(env('GRID_LEVELS', 7)),     // orders on each side of centre
-  spacingPct: Number(env('GRID_SPACING_PCT', 0.6)),  // % between adjacent levels
+  levelsPerSide: Number(env('GRID_LEVELS', 10)),     // orders on each side of centre
+  spacingPct: Number(env('GRID_SPACING_PCT', 0.4)),  // % between adjacent levels
   orderQty: Number(env('ORDER_QTY', 0.0004)),        // base asset (BTC) per order
   stopLossPct: Number(env('STOP_LOSS_PCT', 5)),      // % below lowest level to stop
   liquidateOnStop: bool('LIQUIDATE_ON_STOP', 'false'),
