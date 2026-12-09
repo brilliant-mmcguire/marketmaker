@@ -26,27 +26,24 @@ const crypto = require('crypto');
 const fs = require('fs');
 const cfg = require('dotenv').config();
 
-
 // ---------------------------------------------------------------- config
 const env = (k, d) => (process.env[k] !== undefined && process.env[k] !== '' ? process.env[k] : d);
 const bool = (k, d) => String(env(k, d)).toLowerCase() === 'true';
 
-const API_KEY = process.env.API_KEY;
-const API_SECRET = process.env.API_SECRET;
-
 const CONFIG = {
   apiKey: env('API_KEY', ''),
   apiSecret: env('API_SECRET', ''),
-  
   testnet: bool('BINANCE_TESTNET', 'false'),
   symbol: env('SYMBOL', 'BTCFDUSD'),
-  levelsPerSide: Number(env('GRID_LEVELS', 14)),     // orders on each side of centre
-  spacingPct: Number(env('GRID_SPACING_PCT', 0.2)),  // % between adjacent levels
+  levelsPerSide: Number(env('GRID_LEVELS', 10)),     // default orders per side
+  levelsBelow: Number(env('LEVELS_BELOW', env('GRID_LEVELS', 14))), // buy levels below start price
+  levelsAbove: Number(env('LEVELS_ABOVE', env('GRID_LEVELS', 1))), // sell levels above start price
+  spacingPct: Number(env('GRID_SPACING_PCT', 0.25)),  // % between adjacent levels
   orderQty: Number(env('ORDER_QTY', 0.0002)),        // base asset (BTC) per order
   stopLossPct: Number(env('STOP_LOSS_PCT', 5)),      // % below lowest level to stop
   liquidateOnStop: bool('LIQUIDATE_ON_STOP', 'false'),
-  autoBuyBase: bool('AUTO_BUY_BASE', 'true'),       // market-buy BTC needed for sell side
-  cancelOnExit: bool('CANCEL_ON_EXIT', 'false'),
+  autoBuyBase: bool('AUTO_BUY_BASE', 'false'),       // market-buy BTC needed for sell side
+  cancelOnExit: bool('CANCEL_ON_EXIT', 'true'),
   pollMs: Number(env('POLL_MS', 3000)),
   feePct: Number(env('FEE_PCT', 0.1)),               // maker fee %, for warnings/estimates
   tradeLog: env('TRADE_LOG', 'trades.csv'),
@@ -75,7 +72,6 @@ class BinanceClient {
       qs.set('signature', crypto.createHmac('sha256', this.secret).update(qs.toString()).digest('hex'));
       headers['X-MBX-APIKEY'] = this.key;
     }
-
     const res = await fetch(`${this.base}${path}?${qs}`, { method, headers });
     const text = await res.text();
     let body;
@@ -180,10 +176,13 @@ class GridBot {
     await this.cancelBotOrders();
 
     const center = await this.client.price(c.symbol);
-    const N = c.levelsPerSide;
+    const below = c.levelsBelow ?? c.levelsPerSide;
+    const above = c.levelsAbove ?? c.levelsPerSide;
+    if (!(below >= 1 && above >= 1)) throw new Error('LEVELS_BELOW and LEVELS_ABOVE must each be at least 1');
+    this.levelsAbove = above;
     const r = 1 + c.spacingPct / 100;
     this.slots = [];
-    for (let k = -N; k <= N; k++) {
+    for (let k = -below; k <= above; k++) {
       this.slots.push({ price: this.fmtPrice(center * r ** k), side: null, order: null, lastErr: 0 });
     }
     for (let i = 1; i < this.slots.length; i++) {
@@ -201,13 +200,13 @@ class GridBot {
     }
 
     // Desired sides: buys below centre, sells above, centre is the gap.
-    this.gap = N;
+    this.gap = below;
     this.lots = []; // LIFO stack of unmatched fills, used to pair round trips
     this.applyGrid();
 
     // Balance check
-    const needBase = N * q;
-    const needQuote = this.slots.slice(0, N).reduce((a, s) => a + Number(s.price) * q, 0);
+    const needBase = above * q;
+    const needQuote = this.slots.slice(0, below).reduce((a, s) => a + Number(s.price) * q, 0);
     const bal = await this.client.balances();
     const freeBase = bal[this.baseAsset]?.free || 0;
     const freeQuote = bal[this.quoteAsset]?.free || 0;
@@ -233,7 +232,7 @@ class GridBot {
 
     this.stopPrice = lowest * (1 - c.stopLossPct / 100);
     this.log(`Grid ${c.symbol}: centre ${center}, ${this.slots[0].price} .. ${this.slots.at(-1).price}, ` +
-      `${2 * N} orders of ${this.qty}, step ${c.spacingPct}%, stop below ${this.stopPrice.toFixed(this.priceDec)}`);
+      `${below} buys + ${above} sells of ${this.qty}, step ${c.spacingPct}%, stop below ${this.stopPrice.toFixed(this.priceDec)}`);
 
     if (c.tradeLog && !fs.existsSync(c.tradeLog)) {
       fs.writeFileSync(c.tradeLog, 'time,side,price,qty,level,roundTripProfit\n');
@@ -356,7 +355,7 @@ class GridBot {
     if (!this.cfg.liquidateOnStop) return;
     // Sell only the grid's own inventory, never other holdings.
     const bal = await this.client.balances();
-    const inv = this.cfg.levelsPerSide * Number(this.qty) + this.stats.netBase;
+    const inv = this.levelsAbove * Number(this.qty) + this.stats.netBase;
     const qty = this.fmtQty(Math.min(inv, bal[this.baseAsset]?.free || 0));
     if (Number(qty) >= this.minQty) {
       this.log(`Liquidating ${qty} ${this.baseAsset} at market`);
@@ -396,9 +395,8 @@ class GridBot {
 
 // ---------------------------------------------------------------- main
 async function main() {
-
   if (!CONFIG.apiKey || !CONFIG.apiSecret) {
-    console.error('Set BINANCE API_KEY and  API_SECRET');
+    console.error('Set API_KEY and API_SECRET');
     process.exit(1);
   }
   console.log(`Mode: ${CONFIG.testnet ? 'TESTNET' : 'LIVE (real funds)'}`);
