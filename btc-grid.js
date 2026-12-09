@@ -37,8 +37,8 @@ const CONFIG = {
   symbol: env('SYMBOL', 'BTCFDUSD'),
   levelsPerSide: Number(env('GRID_LEVELS', 10)),     // default orders per side
   levelsBelow: Number(env('LEVELS_BELOW', env('GRID_LEVELS', 16))), // buy levels below start price
-  levelsAbove: Number(env('LEVELS_ABOVE', env('GRID_LEVELS', 4))), // sell levels above start price
-  spacingPct: Number(env('GRID_SPACING_PCT', 0.4)),  // % between adjacent levels
+  levelsAbove: Number(env('LEVELS_ABOVE', env('GRID_LEVELS', 8))), // sell levels above start price
+  spacingPct: Number(env('GRID_SPACING_PCT', 0.5)),  // % between adjacent levels
   orderQty: Number(env('ORDER_QTY', 0.0002)),        // base asset (BTC) per order
   stopLossPct: Number(env('STOP_LOSS_PCT', 5)),      // % below lowest level to stop
   liquidateOnStop: bool('LIQUIDATE_ON_STOP', 'false'),
