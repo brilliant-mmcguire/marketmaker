@@ -36,14 +36,14 @@ const CONFIG = {
   testnet: bool('BINANCE_TESTNET', 'false'),
   symbol: env('SYMBOL', 'BTCFDUSD'),
   levelsPerSide: Number(env('GRID_LEVELS', 10)),     // default orders per side
-  levelsBelow: Number(env('LEVELS_BELOW', env('GRID_LEVELS', 14))), // buy levels below start price
-  levelsAbove: Number(env('LEVELS_ABOVE', env('GRID_LEVELS', 1))), // sell levels above start price
-  spacingPct: Number(env('GRID_SPACING_PCT', 0.25)),  // % between adjacent levels
+  levelsBelow: Number(env('LEVELS_BELOW', env('GRID_LEVELS', 16))), // buy levels below start price
+  levelsAbove: Number(env('LEVELS_ABOVE', env('GRID_LEVELS', 4))), // sell levels above start price
+  spacingPct: Number(env('GRID_SPACING_PCT', 0.4)),  // % between adjacent levels
   orderQty: Number(env('ORDER_QTY', 0.0002)),        // base asset (BTC) per order
   stopLossPct: Number(env('STOP_LOSS_PCT', 5)),      // % below lowest level to stop
   liquidateOnStop: bool('LIQUIDATE_ON_STOP', 'false'),
-  autoBuyBase: bool('AUTO_BUY_BASE', 'false'),       // market-buy BTC needed for sell side
-  cancelOnExit: bool('CANCEL_ON_EXIT', 'true'),
+  autoBuyBase: bool('AUTO_BUY_BASE', 'true'),       // market-buy BTC needed for sell side
+  cancelOnExit: bool('CANCEL_ON_EXIT', 'false'),
   pollMs: Number(env('POLL_MS', 3000)),
   feePct: Number(env('FEE_PCT', 0.1)),               // maker fee %, for warnings/estimates
   tradeLog: env('TRADE_LOG', 'trades.csv'),
