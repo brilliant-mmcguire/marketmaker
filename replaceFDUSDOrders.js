@@ -18,17 +18,17 @@ This is to reduce the impact of sharp price moves where the price shoots through
 remains at high/low levels for some period of time.  In this scenario we become 
 oversold/overbought too quickly. 
 */
-const qtyMax =  129;
+const qtyMax =  89;
 const qtyMin =  11;
 
 const tickSize = 0.0001;  // Tick Size is 1 basis point.
-const posLimit = 400  // aim to remain inside targetQ +- posLimit
+const posLimit = 200  // aim to remain inside targetQ +- posLimit
 
 const target = {
     hiPrice : 1.0002,  //
     loPrice : 0.9900,  // 
-    hiQty   : 400, // Hold less SCoin when its price is high in anticipation of mean reversion.  
-    loQty   : 1000, // Buy more SCoin when its price is low. 
+    hiQty   : 400, // Hold less Coin when its price is high in anticipation of mean reversion.  
+    loQty   : 1200, // Buy more Coin when its price is low. 
 };
 
 
