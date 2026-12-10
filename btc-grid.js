@@ -38,15 +38,16 @@ const CONFIG = {
   levelsPerSide: Number(env('GRID_LEVELS', 10)),     // default orders per side
   levelsBelow: Number(env('LEVELS_BELOW', env('GRID_LEVELS', 20))), // buy levels below start price
   levelsAbove: Number(env('LEVELS_ABOVE', env('GRID_LEVELS', 20))), // sell levels above start price
-  spacingPct: Number(env('GRID_SPACING_PCT', 0.2)),  // % between adjacent levels
+  gapLevels: Number(env('GAP_LEVELS', 2)),          // empty levels between best bid and best offer
+  spacingPct: Number(env('GRID_SPACING_PCT', 0.1)),  // % between adjacent levels
   orderQty: Number(env('ORDER_QTY', 0.0002)),        // base asset (BTC) per order
-  stopLossPct: Number(env('STOP_LOSS_PCT', 5)),      // % below lowest level to stop
+  stopLossPct: Number(env('STOP_LOSS_PCT', 1)),      // % below lowest level to stop
   liquidateOnStop: bool('LIQUIDATE_ON_STOP', 'false'),
   autoBuyBase: bool('AUTO_BUY_BASE', 'true'),       // market-buy BTC needed for sell side
-  cancelOnExit: bool('CANCEL_ON_EXIT', 'false'),
+  cancelOnExit: bool('CANCEL_ON_EXIT', 'true'),
   pollMs: Number(env('POLL_MS', 3000)),
-  feePct: Number(env('FEE_PCT', 0.1)),               // maker fee %, for warnings/estimates
-  tradeLog: env('TRADE_LOG', 'trades.csv'),
+  feePct: Number(env('FEE_PCT', 0.075)),               // maker fee %, for warnings/estimates
+  tradeLog: env('TRADE_LOG', 'btcfdusd-trades.csv'),
 };
 
 const PREFIX = 'gridmm_';
@@ -182,8 +183,14 @@ class GridBot {
     this.levelsAbove = above;
     const r = 1 + c.spacingPct / 100;
     this.slots = [];
-    for (let k = -below; k <= above; k++) {
-      this.slots.push({ price: this.fmtPrice(center * r ** k), side: null, order: null, lastErr: 0 });
+    const w = c.gapLevels ?? 1;
+    if (!(Number.isInteger(w) && w >= 1)) throw new Error('GAP_LEVELS must be a whole number >= 1');
+    this.gapWidth = w;
+    // Indices: [0, below) buys, [below, below + w) empty gap centred on the start price, then sells.
+    const total = below + w + above;
+    const mid = below + (w - 1) / 2;
+    for (let i = 0; i < total; i++) {
+      this.slots.push({ price: this.fmtPrice(center * r ** (i - mid)), side: null, order: null, lastErr: 0 });
     }
     for (let i = 1; i < this.slots.length; i++) {
       if (Number(this.slots[i].price) <= Number(this.slots[i - 1].price)) {
@@ -200,7 +207,7 @@ class GridBot {
     }
 
     // Desired sides: buys below centre, sells above, centre is the gap.
-    this.gap = below;
+    this.gap = below; // index of the lowest empty level
     this.lots = []; // LIFO stack of unmatched fills, used to pair round trips
     this.applyGrid();
 
@@ -232,7 +239,7 @@ class GridBot {
 
     this.stopPrice = lowest * (1 - c.stopLossPct / 100);
     this.log(`Grid ${c.symbol}: centre ${center}, ${this.slots[0].price} .. ${this.slots.at(-1).price}, ` +
-      `${below} buys + ${above} sells of ${this.qty}, step ${c.spacingPct}%, stop below ${this.stopPrice.toFixed(this.priceDec)}`);
+      `${below} buys + ${above} sells of ${this.qty}, step ${c.spacingPct}%, gap ${w} level(s), stop below ${this.stopPrice.toFixed(this.priceDec)}`);
 
     if (c.tradeLog && !fs.existsSync(c.tradeLog)) {
       fs.writeFileSync(c.tradeLog, 'time,side,price,qty,level,roundTripProfit\n');
@@ -270,7 +277,7 @@ class GridBot {
     s.order = null;
 
     // A buy fill moves the gap down one level, a sell fill moves it up one.
-    this.gap = Math.max(0, Math.min(this.slots.length - 1, this.gap + (side === 'BUY' ? -1 : 1)));
+    this.gap = Math.max(0, Math.min(this.slots.length - this.gapWidth, this.gap + (side === 'BUY' ? -1 : 1)));
 
     // Pair against the most recent opposite fill (LIFO) to count round trips.
     let rt = '';
@@ -291,9 +298,10 @@ class GridBot {
     if (this.cfg.tradeLog) fs.appendFileSync(this.cfg.tradeLog, `${ts()},${side},${px},${qty},${i},${rt}\n`);
   }
 
-  // Levels below the gap hold buys, levels above hold sells.
+  // Levels below the gap hold buys, levels above it hold sells. A buy filled at level i
+  // is therefore paired with a sell GAP_LEVELS levels higher, and vice versa.
   applyGrid() {
-    this.slots.forEach((s, i) => { s.side = i < this.gap ? 'BUY' : i > this.gap ? 'SELL' : null; });
+    this.slots.forEach((s, i) => { s.side = i < this.gap ? 'BUY' : i >= this.gap + this.gapWidth ? 'SELL' : null; });
   }
 
   // Cancel any open order that no longer matches its level's side (after whipsaws).
@@ -396,7 +404,7 @@ class GridBot {
 // ---------------------------------------------------------------- main
 async function main() {
   if (!CONFIG.apiKey || !CONFIG.apiSecret) {
-    console.error('Set API_KEY and API_SECRET');
+    console.error('Set BINANCE_API_KEY and BINANCE_API_SECRET');
     process.exit(1);
   }
   console.log(`Mode: ${CONFIG.testnet ? 'TESTNET' : 'LIVE (real funds)'}`);
