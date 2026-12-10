@@ -22,7 +22,7 @@ This is to reduce the impact of sharp price moves where the price shoots through
 remains at high/low levels for some period of time.  In this scenario we become 
 oversold/overbought too quickly. 
 */
-const qtyMax =  129;
+const qtyMax =  89;
 const qtyMin =  11;
 
 const tickSize = 0.00001;  // Tick Size is 1 basis point.
