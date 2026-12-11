@@ -1,0 +1,22 @@
+{
+  "defaults": {
+    "GRID_SPACING_PCT": 0.1,
+    "GAP_LEVELS": 1,
+    "STOP_LOSS_PCT": 1,
+    "POLL_MS": 3000
+  },
+  "pairs": [
+    { 
+      "SYMBOL": "ETHFDUSD", 
+      "ORDER_QTY": 0.007, 
+      "LEVELS_BELOW": 10, 
+      "LEVELS_ABOVE": 10 
+    },
+    { 
+      "SYMBOL": "XRPFDUSD", 
+      "ORDER_QTY": 12.5,
+      "LEVELS_BELOW": 5, 
+      "LEVELS_ABOVE": 12 
+    }
+  ]
+}
