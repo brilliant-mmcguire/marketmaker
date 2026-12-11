@@ -9,14 +9,14 @@
     { 
       "SYMBOL": "ETHFDUSD", 
       "ORDER_QTY": 0.007, 
-      "LEVELS_BELOW": 10, 
-      "LEVELS_ABOVE": 10 
+      "LEVELS_BELOW": 15, 
+      "LEVELS_ABOVE": 15 
     },
     { 
       "SYMBOL": "XRPFDUSD", 
       "ORDER_QTY": 12.5,
-      "LEVELS_BELOW": 5, 
-      "LEVELS_ABOVE": 12 
+      "LEVELS_BELOW": 15, 
+      "LEVELS_ABOVE": 15 
     }
   ]
 }
