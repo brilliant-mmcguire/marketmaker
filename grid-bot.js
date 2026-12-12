@@ -57,7 +57,7 @@ function buildPairConfig(get) {
     orderQty,                                  // base asset per order
     stopLossPct: num('STOP_LOSS_PCT', 5),      // % below lowest level to stop
     liquidateOnStop: bool('LIQUIDATE_ON_STOP', 'false'),
-    autoBuyBase: bool('AUTO_BUY_BASE', 'false'), // market-buy base asset needed for sell side
+    autoBuyBase: bool('AUTO_BUY_BASE', 'true'), // market-buy base asset needed for sell side
     cancelOnExit: bool('CANCEL_ON_EXIT', 'false'),
     pollMs: num('POLL_MS', 3000),
     feePct: num('FEE_PCT', 0.1),               // maker fee %, for warnings/estimates
