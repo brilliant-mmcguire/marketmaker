@@ -61,7 +61,7 @@ const CFG = {
 
   maxVolBps: 80,          // sit out when sigma*sqrt(T) exceeds this
   maxDrawdownPct: 75,      // kill switch vs. starting equity
-  requoteBps: 8,          // follow-only: move an order once price has moved this far away from it
+  requoteBps: 16,          // follow-only: move an order once price has moved this far away from it
   requoteSizeFrac: 0.25,  // ...or its target size changed by this fraction
 };
 
