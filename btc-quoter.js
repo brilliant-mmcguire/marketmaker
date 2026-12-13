@@ -13,6 +13,7 @@
 // (https://testnet.binance.vision) before using real funds.
 
 const crypto = require("crypto");
+const cfg = require('dotenv').config();
 
 // ---------------------------------------------------------------- config
 const CFG = {
