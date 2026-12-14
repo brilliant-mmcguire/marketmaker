@@ -35,8 +35,8 @@ const CFG = {
   //   "frac": target and band as a share of equity held in BTC. Price moves
   //           alone shift q, which adds a rebalancing (mean-reversion) bias.
   inventoryMode: process.env.INVENTORY_MODE || "base",
-  targetBase: 0.019,       // "base" mode: BTC you want to hold
-  bandBase: 0.007,        // "base" mode: ± BTC before the adding side switches off
+  targetBase: 0.02,       // "base" mode: BTC you want to hold
+  bandBase: 0.01,        // "base" mode: ± BTC before the adding side switches off
   targetBaseFrac: 0.5,    // "frac" mode: target share of equity held in BTC
   band: 0.2,              // "frac" mode: ± share before the adding side switches off
 
