@@ -43,7 +43,7 @@ const CFG = {
   // Fee-based floor: a round trip pays the maker fee twice and earns
   // 2 × half-spread, so half-spread must be at least the maker fee.
   // Check your fee tier: Account > Dashboard > Fee rate on Binance.
-  makerFeeBps: Number(process.env.MAKER_FEE_BPS ?? 7.5), // 0.1% standard; 7.5 if paying in BNB
+  makerFeeBps: Number(process.env.MAKER_FEE_BPS ?? 10), // 0.1% standard; 7.5 if paying in BNB
   edgeBps: 1,             // required profit per fill on top of the fee
 
   spreadVolMult: 1.0,     // vol half-spread = mult * sigma*sqrt(T)
@@ -61,7 +61,7 @@ const CFG = {
 
   maxVolBps: 80,          // sit out when sigma*sqrt(T) exceeds this
   maxDrawdownPct: 75,      // kill switch vs. starting equity
-  requoteBps: 16,          // follow-only: move an order once price has moved this far away from it
+  requoteBps: 21,          // follow-only: move an order once price has moved this far away from it
   requoteSizeFrac: 0.25,  // ...or its target size changed by this fraction
 };
 
