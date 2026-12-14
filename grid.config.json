@@ -1,6 +1,6 @@
 {
   "defaults": {
-    "GRID_SPACING_PCT": 0.1,
+    "GRID_SPACING_PCT": 0.15,
     "GAP_LEVELS": 1,
     "STOP_LOSS_PCT": 1,
     "POLL_MS": 3000
