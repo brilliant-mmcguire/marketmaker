@@ -1,7 +1,7 @@
 {
   "defaults": {
-    "GRID_SPACING_PCT": 0.15,
-    "GAP_LEVELS": 1,
+    "GRID_SPACING_PCT": 0.2,
+    "GAP_LEVELS": 3,
     "STOP_LOSS_PCT": 1,
     "POLL_MS": 3000
   },
@@ -9,7 +9,6 @@
     { 
       "SYMBOL": "ETHFDUSD", 
       "ORDER_QTY": 0.007,
-      "GAP_LEVELS": 3, 
       "LEVELS_BELOW": 5, 
       "LEVELS_ABOVE": 20 
     },
