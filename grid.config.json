@@ -8,7 +8,8 @@
   "pairs": [
     { 
       "SYMBOL": "ETHFDUSD", 
-      "ORDER_QTY": 0.007, 
+      "ORDER_QTY": 0.007,
+      "GAP_LEVELS": 3, 
       "LEVELS_BELOW": 15, 
       "LEVELS_ABOVE": 15 
     },
