@@ -36,8 +36,8 @@ const CONFIG = {
   testnet: bool('BINANCE_TESTNET', 'false'),
   symbol: env('SYMBOL', 'BTCFDUSD'),
   levelsPerSide: Number(env('GRID_LEVELS', 10)),     // default orders per side
-  levelsBelow: Number(env('LEVELS_BELOW', env('GRID_LEVELS', 10))), // buy levels below start price
-  levelsAbove: Number(env('LEVELS_ABOVE', env('GRID_LEVELS', 15))), // sell levels above start price
+  levelsBelow: Number(env('LEVELS_BELOW', env('GRID_LEVELS', 5))), // buy levels below start price
+  levelsAbove: Number(env('LEVELS_ABOVE', env('GRID_LEVELS', 20))), // sell levels above start price
   gapLevels: Number(env('GAP_LEVELS', 2)),          // empty levels between best bid and best offer
   spacingPct: Number(env('GRID_SPACING_PCT', 0.2)),  // % between adjacent levels
   orderQty: Number(env('ORDER_QTY', 0.0002)),        // base asset (BTC) per order
