@@ -2,7 +2,7 @@
   "defaults": {
     "GRID_SPACING_PCT": 0.2,
     "GAP_LEVELS": 2,
-    "STOP_LOSS_PCT": 1,
+    "STOP_LOSS_PCT": 10,
     "POLL_MS": 3000
   },
   "pairs": [
@@ -14,15 +14,17 @@
     },
     { 
       "SYMBOL": "ETHFDUSD", 
+      "GRID_SPACING_PCT": 1.0,
+      "GAP_LEVELS": 1,
       "ORDER_QTY": 0.007,
-      "LEVELS_BELOW": 5, 
-      "LEVELS_ABOVE": 5 
+      "LEVELS_BELOW": 10, 
+      "LEVELS_ABOVE": 2 
     },
     { 
       "SYMBOL": "XRPFDUSD", 
       "ORDER_QTY": 12.5,
       "LEVELS_BELOW": 5, 
-      "LEVELS_ABOVE": 5 
+      "LEVELS_ABOVE": 3 
     }
   ]
 }
