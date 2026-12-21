@@ -9,8 +9,8 @@
    { 
       "SYMBOL": "BTCFDUSD", 
       "ORDER_QTY": 0.0002,
-      "LEVELS_BELOW": 1, 
-      "LEVELS_ABOVE": 5 
+      "LEVELS_BELOW": 5, 
+      "LEVELS_ABOVE": 1 
     },
     { 
       "SYMBOL": "ETHFDUSD", 
@@ -23,8 +23,8 @@
     { 
       "SYMBOL": "XRPFDUSD", 
       "ORDER_QTY": 12.5,
-      "LEVELS_BELOW": 1, 
-      "LEVELS_ABOVE": 5 
+      "LEVELS_BELOW": 5, 
+      "LEVELS_ABOVE": 1 
     }
   ]
 }
