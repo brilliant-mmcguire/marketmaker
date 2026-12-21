@@ -1,12 +1,12 @@
 {
   "defaults": {
     "GRID_SPACING_PCT": 0.3,
-    "GAP_LEVELS": 2,
+    "GAP_LEVELS": 3,
     "STOP_LOSS_PCT": 10,
     "POLL_MS": 3000
   },
   "pairs": [
-    { 
+   { 
       "SYMBOL": "BTCFDUSD", 
       "ORDER_QTY": 0.0002,
       "LEVELS_BELOW": 5, 
@@ -19,7 +19,7 @@
       "ORDER_QTY": 0.007,
       "LEVELS_BELOW": 4, 
       "LEVELS_ABOVE": 6 
-    },
+    } ,
     { 
       "SYMBOL": "XRPFDUSD", 
       "ORDER_QTY": 12.5,
