@@ -11,7 +11,7 @@
 import { createHmac } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-//process.loadEnvFile(new URL('.env', import.meta.url));
+process.loadEnvFile(new URL('.env', import.meta.url));
 
 // ---------- configuration ----------
 const env = process.env;
